@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palak Kaushik - Beauty & Lifestyle Content Creator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .modern-font {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #f8bbd9 0%, #e4a5c7 50%, #f5d5ae 100%);
+        }
+        
+        .beauty-gradient {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 50%, #f1c0c7 100%);
+        }
+        
+        .wellness-gradient {
+            background: linear-gradient(135deg, #d1ecf1 0%, #f8d7da 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(248, 187, 217, 0.2);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        
+        .pulse-glow {
+            animation: pulseGlow 2s infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(248, 187, 217, 0.4); }
+            50% { box-shadow: 0 0 30px rgba(248, 187, 217, 0.6); }
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .dynamic-bg {
+            background: linear-gradient(-45deg, #ffeef8, #f8d7da, #e8f4f8, #f5e6ff, #fff0f5);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: floatUp 20s infinite linear;
+        }
+        
+        .shape:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .shape:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #a8edea, #fed6e3);
+            left: 20%;
+            animation-delay: 2s;
+        }
+        
+        .shape:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, #ffecd2, #fcb69f);
+            left: 35%;
+            animation-delay: 4s;
+        }
+        
+        .shape:nth-child(4) {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(45deg, #e0c3fc, #9bb5ff);
+            left: 50%;
+            animation-delay: 6s;
+        }
+        
+        .shape:nth-child(5) {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(45deg, #ffd3a5, #fd9853);
+            left: 65%;
+            animation-delay: 8s;
+        }
+        
+        .shape:nth-child(6) {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, #a8caba, #5d4e75);
+            left: 80%;
+            animation-delay: 10s;
+        }
+        
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.1;
+            }
+            90% {
+                opacity: 0.1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkle 3s infinite;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="dynamic-bg">
+    <!-- Floating Shapes Background -->
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/80 backdrop-blur-md z-50 border-b border-pink-100/50">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex justify-center items-center relative">
+                <div class="text-xl font-bold gradient-bg bg-clip-text text-transparent modern-font">
+                    @_justpalakk
+                </div>
+                <div class="absolute right-0 hidden md:flex space-x-8">
+                    <a href="#about" class="text-gray-600 hover:text-pink-400 transition-colors">About</a>
+                    <a href="#services" class="text-gray-600 hover:text-pink-400 transition-colors">Services</a>
+                    <a href="#contact" class="text-gray-600 hover:text-pink-400 transition-colors">Collaborate</a>
+                </div>
+                <button onclick="scrollToContact()" class="absolute right-0 md:hidden bg-pink-300 text-white px-4 py-2 rounded-full hover:bg-pink-400 transition-colors pulse-glow text-sm">
+                    Collaborate
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg min-h-screen flex items-center justify-center text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-black/10"></div>
+        <div class="relative z-10 text-center max-w-4xl mx-auto px-6">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6 fade-in modern-font text-center">
+                Palak Kaushik
+            </h1>
+            <div class="interactive-tagline mb-8 fade-in stagger-1">
+                <p class="text-xl md:text-2xl opacity-90 cursor-pointer hover:opacity-100 transition-opacity" onclick="cycleTaglines(this)">
+                    Authentic skincare reviews • Wellness journeys • Educational content that inspires
+                </p>
+            </div>
+            
+            <!-- Interactive Stats Counter -->
+            <div class="flex items-center justify-center gap-6 mb-8 fade-in stagger-2">
+                <div class="flex items-center bg-white/20 rounded-full px-4 py-2 hover:bg-white/30 transition-all cursor-pointer transform hover:scale-105" onclick="animateCounter(this, '📱', 'Instagram Creator', '50K+ Views Monthly')">
+                    <span class="text-2xl mr-2">📱</span>
+                    <span class="font-medium">Instagram Creator</span>
+                </div>
+                <div class="flex items-center bg-white/20 rounded-full px-4 py-2 hover:bg-white/30 transition-all cursor-pointer transform hover:scale-105" onclick="animateCounter(this, '✨', 'Authentic Reviews', '100% Honest Always')">
+                    <span class="text-2xl mr-2">✨</span>
+                    <span class="font-medium">Authentic Reviews</span>
+                </div>
+            </div>
+            
+            <!-- Interactive Achievement Badges -->
+            <div class="flex justify-center gap-4 mb-8 fade-in stagger-2">
+                <div class="achievement-badge bg-pink-400/20 text-pink-100 px-3 py-1 rounded-full text-sm font-medium cursor-pointer hover:bg-pink-400/30 transition-all transform hover:scale-110" onclick="showAchievement(this, '💎 Premium Brand Partner')">
+                    💎 Brand Partner
+                </div>
+                <div class="achievement-badge bg-blue-400/20 text-blue-100 px-3 py-1 rounded-full text-sm font-medium cursor-pointer hover:bg-blue-400/30 transition-all transform hover:scale-110" onclick="showAchievement(this, '🌟 Community Favorite')">
+                    🌟 Community Fave
+                </div>
+            </div>
+            <div class="flex justify-center fade-in stagger-3">
+                <button onclick="scrollToContact()" class="bg-white text-pink-400 px-8 py-4 rounded-full font-semibold hover:bg-pink-50 transition-colors">
+                    Let's Collaborate
+                </button>
+            </div>
+        </div>
+        
+        <!-- Floating beauty elements -->
+        <div class="absolute top-20 left-10 w-20 h-20 beauty-gradient rounded-full opacity-30 floating"></div>
+        <div class="absolute bottom-20 right-10 w-16 h-16 wellness-gradient rounded-full opacity-30 floating" style="animation-delay: 1s;"></div>
+        <div class="absolute top-1/2 right-20 w-12 h-12 bg-yellow-200 rounded-full opacity-20 floating" style="animation-delay: 2s;"></div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white/80 backdrop-blur-sm relative">
+        <!-- Sparkles -->
+        <div class="sparkle" style="top: 10%; left: 15%; animation-delay: 0s;"></div>
+        <div class="sparkle" style="top: 20%; right: 20%; animation-delay: 1s;"></div>
+        <div class="sparkle" style="bottom: 30%; left: 10%; animation-delay: 2s;"></div>
+        <div class="sparkle" style="bottom: 15%; right: 15%; animation-delay: 1.5s;"></div>
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex justify-center">
+                <div class="text-center max-w-4xl">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-6">Meet Your Co-Pilot ✈️</h2>
+                    
+                    <!-- About Me Section -->
+                    <div class="bg-gradient-to-r from-blue-50 to-pink-50 rounded-2xl p-8 mb-8 text-left max-w-4xl mx-auto">
+                        <div class="text-center mb-6">
+                            <h3 class="text-3xl font-bold text-gray-800 mb-2">About Me ✨</h3>
+                            <p class="text-xl text-pink-600 font-semibold">Beauty Creator | Pilot | Skincare Enthusiast</p>
+                        </div>
+                        
+                        <div class="space-y-6 text-lg text-gray-700 leading-relaxed">
+                            <p>
+                                Hi there! I'm Palak, an Instagram content creator passionate about all things beauty, skincare, and lifestyle. When I'm not navigating the skies (yes, I'm a pilot), you'll find me experimenting with the latest skincare innovations and creating content that inspires my community to feel confident and beautiful.
+                            </p>
+                            
+                            <div>
+                                <h4 class="text-2xl font-bold text-gray-800 mb-3">What I Create</h4>
+                                <p class="mb-3">I specialize in authentic beauty and lifestyle content that resonates with modern audiences seeking genuine recommendations and real results. My content spans:</p>
+                                <ul class="space-y-2 ml-4">
+                                    <li class="flex items-start">
+                                        <span class="text-pink-500 mr-2 mt-1">•</span>
+                                        <span>Skincare tutorials and product reviews with honest feedback</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-pink-500 mr-2 mt-1">•</span>
+                                        <span>Makeup experiments featuring trending techniques and timeless classics</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-pink-500 mr-2 mt-1">•</span>
+                                        <span>Get Ready With Me content that feels like getting ready with your best friend</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-pink-500 mr-2 mt-1">•</span>
+                                        <span>Lifestyle moments that showcase beauty in everyday life</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-pink-500 mr-2 mt-1">•</span>
+                                        <span>Educational content breaking down skincare science in digestible ways</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-2xl font-bold text-gray-800 mb-3">My Approach</h4>
+                                <p>
+                                    As someone who experiments with beauty products regularly, I bring genuine curiosity and authentic experiences to every piece of content I create. My unique perspective adds an interesting dimension to my storytelling, whether I'm testing high performing skincare or long wear makeup for flights or sharing skincare routines that work.
+                                </p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-2xl font-bold text-gray-800 mb-3">Why Brands Choose Me</h4>
+                                <p>
+                                    My audience trusts my recommendations because they know I only share products I genuinely love and use. I focus on creating visually compelling content that drives engagement while building authentic connections between brands and my community. Plus, having a unique background as a pilot gives my content a fresh perspective in the beauty space!
+                                </p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-2xl font-bold text-gray-800 mb-3">Ready to Create Magic?</h4>
+                                <p class="mb-4">
+                                    I love partnering with brands that celebrate authenticity and empower people to feel amazing in their own skin. Let's tell your story in a way that truly connects!
+                                </p>
+                                <p class="font-semibold text-pink-600">
+                                    Ready to work together? Let's chat!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Interactive Skills Showcase -->
+                    <div class="bg-gradient-to-r from-purple-100 via-pink-100 to-yellow-100 rounded-2xl p-8 mb-8">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">What Makes Me Different? 🚀</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="skill-card bg-white/70 rounded-lg p-4 cursor-pointer hover:bg-white transition-all duration-300 transform hover:scale-105" onclick="highlightSkill(this, 'Quick decision making for trending content')">
+                                <div class="flex items-center">
+                                    <span class="text-2xl mr-3">⚡</span>
+                                    <div>
+                                        <div class="font-semibold text-gray-800">Quick Adaptation</div>
+                                        <div class="text-sm text-gray-600">Fast trend response</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="skill-card bg-white/70 rounded-lg p-4 cursor-pointer hover:bg-white transition-all duration-300 transform hover:scale-105" onclick="highlightSkill(this, 'Clear communication that everyone understands')">
+                                <div class="flex items-center">
+                                    <span class="text-2xl mr-3">📡</span>
+                                    <div>
+                                        <div class="font-semibold text-gray-800">Clear Communication</div>
+                                        <div class="text-sm text-gray-600">No confusing jargon</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="skill-card bg-white/70 rounded-lg p-4 cursor-pointer hover:bg-white transition-all duration-300 transform hover:scale-105" onclick="highlightSkill(this, 'Reliable delivery, just like flight schedules')">
+                                <div class="flex items-center">
+                                    <span class="text-2xl mr-3">🕐</span>
+                                    <div>
+                                        <div class="font-semibold text-gray-800">Reliability</div>
+                                        <div class="text-sm text-gray-600">Always on schedule</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="skill-highlight" class="mt-4 p-3 bg-pink-100 rounded-lg text-center text-gray-700 font-medium opacity-0 transition-opacity duration-300">
+                            Click on any skill to learn more!
+                        </div>
+                    </div>
+                    
+                    <!-- Content Creation Superpowers -->
+                    <div class="bg-gradient-to-r from-purple-100 via-pink-100 to-yellow-100 rounded-2xl p-8 mb-8">
+                        <div class="text-center mb-6">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4">💫 My Content Creation Superpowers:</h3>
+                        </div>
+                        <div class="space-y-3 text-left max-w-2xl mx-auto">
+                            <div class="flex items-start">
+                                <span class="text-green-500 mr-3 mt-1">✅</span>
+                                <span class="text-gray-700 font-medium">Turn boring product launches into must-watch content</span>
+                            </div>
+                            <div class="flex items-start">
+                                <span class="text-green-500 mr-3 mt-1">✅</span>
+                                <span class="text-gray-700 font-medium">Make 15-second videos feel like mini movies</span>
+                            </div>
+                            <div class="flex items-start">
+                                <span class="text-green-500 mr-3 mt-1">✅</span>
+                                <span class="text-gray-700 font-medium">Get your followers asking "WHERE did you get that?!"</span>
+                            </div>
+                            <div class="flex items-start">
+                                <span class="text-green-500 mr-3 mt-1">✅</span>
+                                <span class="text-gray-700 font-medium">Create trends instead of just following them</span>
+                            </div>
+                            <div class="flex items-start">
+                                <span class="text-green-500 mr-3 mt-1">✅</span>
+                                <span class="text-gray-700 font-medium">Make skincare routines look like pure art</span>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+                    
+                    <!-- Quality Metrics -->
+                    <div class="bg-gradient-to-r from-pink-100 to-purple-100 rounded-2xl p-6 mb-8">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6 text-center">⭐ Quality & Trust Metrics</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <div class="text-center">
+                                <div class="text-2xl mb-1">✅</div>
+                                <div class="text-sm font-medium text-gray-700">100% Authentic Reviews</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl mb-1">⏱</div>
+                                <div class="text-sm font-medium text-gray-700">24hrs Response Time</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl mb-1">🤝</div>
+                                <div class="text-sm font-medium text-gray-700">High Engagement Quality</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl mb-1">🌱</div>
+                                <div class="text-sm font-medium text-gray-700">Growing Community Daily</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-green-100 to-blue-100 rounded-2xl p-6 mb-8">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6 text-center">💡 Expertise & Value</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <div class="text-center">
+                                <div class="text-2xl mb-1">🌸</div>
+                                <div class="text-sm font-medium text-gray-700">3+ Years Skincare Journey</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl mb-1">💯</div>
+                                <div class="text-sm font-medium text-gray-700">Honest Feedback</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl mb-1">🎥</div>
+                                <div class="text-sm font-medium text-gray-700">Regular Beauty Content</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl mb-1">📑</div>
+                                <div class="text-sm font-medium text-gray-700">Professional Approach</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-purple-100 to-pink-100 rounded-2xl p-6 mb-8">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6 text-center">✅ Professional Standards</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <div class="text-center">
+                                <div class="text-2xl mb-1">✅</div>
+                                <div class="text-sm font-medium text-gray-700">100% Brand Guidelines Followed</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl mb-1">🎬</div>
+                                <div class="text-sm font-medium text-gray-700">Multi-Format Content Creation</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl mb-1">🔗</div>
+                                <div class="text-sm font-medium text-gray-700">Long-Term Partnership Focus</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl mb-1">🎯</div>
+                                <div class="text-sm font-medium text-gray-700">Audience Quality Focus</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-yellow-100 to-orange-100 rounded-2xl p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6 text-center">🎨 Skills & Creativity</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <div class="text-center">
+                                <div class="text-2xl mb-1">📸</div>
+                                <div class="text-sm font-medium text-gray-700">Creative Visual Storytelling</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl mb-1">🔬</div>
+                                <div class="text-sm font-medium text-gray-700">Educational Content</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl mb-1">🌍</div>
+                                <div class="text-sm font-medium text-gray-700">Versatile, Multi-Platform Ready</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl mb-1">🤝</div>
+                                <div class="text-sm font-medium text-gray-700">Professional Brand Integration</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-20 bg-white/70 backdrop-blur-sm relative">
+        <!-- Sparkles -->
+        <div class="sparkle" style="top: 25%; left: 25%; animation-delay: 0.5s;"></div>
+        <div class="sparkle" style="top: 15%; right: 30%; animation-delay: 2.5s;"></div>
+        <div class="sparkle" style="bottom: 20%; left: 20%; animation-delay: 1.8s;"></div>
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Collaboration Services</h2>
+                <p class="text-xl text-gray-600">How I can help showcase your beauty and wellness brand</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center p-6 bg-pink-50 rounded-2xl">
+                    <div class="w-16 h-16 beauty-gradient rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                        📝
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Product Reviews</h3>
+                    <p class="text-gray-600">Honest, detailed reviews with before/after documentation and ingredient analysis</p>
+                </div>
+                
+                <div class="text-center p-6 bg-green-50 rounded-2xl">
+                    <div class="w-16 h-16 wellness-gradient rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                        🎬
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Reels & Stories</h3>
+                    <p class="text-gray-600">Engaging Instagram reels and stories showcasing product usage and results</p>
+                </div>
+                
+                <div class="text-center p-6 bg-purple-50 rounded-2xl">
+                    <div class="w-16 h-16 bg-purple-200 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                        🤝
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Brand Ambassadorships</h3>
+                    <p class="text-gray-600">Long-term partnerships with consistent, authentic brand representation</p>
+                </div>
+                
+                <div class="text-center p-6 bg-yellow-50 rounded-2xl">
+                    <div class="w-16 h-16 bg-yellow-200 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                        📚
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Educational Content</h3>
+                    <p class="text-gray-600">Informative posts about ingredients, routines, and wellness practices</p>
+                </div>
+            </div>
+            
+            <!-- Collaboration Types -->
+            <div class="mt-16 bg-gradient-to-r from-pink-100 to-purple-100 rounded-2xl p-8">
+                <h3 class="text-2xl font-bold text-center mb-8">Collaboration Options</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <div class="text-3xl mb-2">💰</div>
+                        <div class="font-semibold">Sponsored Posts</div>
+                        <div class="text-sm text-gray-600">Paid partnerships</div>
+                    </div>
+
+                    <div class="text-center">
+                        <div class="text-3xl mb-2">👑</div>
+                        <div class="font-semibold">Ambassadorships</div>
+                        <div class="text-sm text-gray-600">Long-term partnerships</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl mb-2">📊</div>
+                        <div class="font-semibold">Campaign Reviews</div>
+                        <div class="text-sm text-gray-600">Detailed product testing</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Target Audience -->
+    <section class="py-20 bg-pink-50/60 backdrop-blur-sm relative">
+        <!-- Sparkles -->
+        <div class="sparkle" style="top: 30%; left: 12%; animation-delay: 1.2s;"></div>
+        <div class="sparkle" style="top: 40%; right: 18%; animation-delay: 0.8s;"></div>
+        <div class="sparkle" style="bottom: 25%; left: 35%; animation-delay: 2.2s;"></div>
+        <div class="sparkle" style="bottom: 35%; right: 25%; animation-delay: 1.6s;"></div>
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">My Audience</h2>
+                <p class="text-xl text-gray-600">Beauty and wellness enthusiasts who trust authentic recommendations</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="text-center mb-6">
+                        <div class="text-4xl mb-4">💕</div>
+                        <h3 class="text-xl font-semibold mb-3">Highly Targeted Beauty Enthusiasts</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center">
+                            <span class="text-pink-500 mr-3">👥</span>
+                            <span class="text-gray-600">Ages 18-30, both male and female</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-pink-500 mr-3">🎯</span>
+                            <span class="text-gray-600">Skincare, beauty, and wellness focused</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-pink-500 mr-3">💬</span>
+                            <span class="text-gray-600">Active community with daily interactions</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-pink-500 mr-3">🤝</span>
+                            <span class="text-gray-600">Trust-based relationship building</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="text-center mb-6">
+                        <div class="text-4xl mb-4">🚀</div>
+                        <h3 class="text-xl font-semibold mb-3">Growth-Focused Reach</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center">
+                            <span class="text-green-500 mr-3">📈</span>
+                            <span class="text-gray-600">Consistent organic growth daily</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-green-500 mr-3">💎</span>
+                            <span class="text-gray-600">Quality over quantity approach</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-green-500 mr-3">🎯</span>
+                            <span class="text-gray-600">High engagement rates on content</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-green-500 mr-3">🌱</span>
+                            <span class="text-gray-600">Growing community of loyal followers</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 gradient-bg text-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-6">Ready to Collaborate?</h2>
+            <p class="text-xl mb-12 opacity-90">Let's create authentic, engaging content that resonates with beauty and wellness enthusiasts.</p>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div class="text-center">
+                    <h3 class="text-2xl font-semibold mb-6">Get In Touch</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-center">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mr-4">
+                                📧
+                            </div>
+                            <div>
+                                <div class="font-medium">Email</div>
+                                <div class="opacity-80">work.palak16@gmail.com</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-center">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mr-4">
+                                📱
+                            </div>
+                            <div>
+                                <div class="font-medium">Instagram</div>
+                                <div class="opacity-80">@_justpalakk</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-center">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mr-4">
+                                🎯
+                            </div>
+                            <div>
+                                <div class="font-medium">Speciality</div>
+                                <div class="opacity-80">Beauty & Wellness Content</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Links -->
+                    <div class="mt-8">
+                        <h4 class="font-semibold mb-4">Connect With Me</h4>
+                        <div class="flex space-x-4 justify-center">
+                            <button class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors">
+                                📷
+                            </button>
+                            <button class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors">
+                                💌
+                            </button>
+                            <button class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors">
+                                💼
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+               
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <div class="text-2xl font-bold mb-4 gradient-bg bg-clip-text text-transparent">Palak Kaushik</div>
+            <p class="text-gray-400 mb-6">Creating authentic beauty and wellness content • @_justpalakk</p>
+            <div class="border-t border-gray-800 pt-6">
+                <p class="text-gray-500">&copy; 2024 Palak Kaushik. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling functions
+        function scrollToContact() {
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Form submission handler
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            // Show success message
+            const form = event.target;
+            const button = form.querySelector('button[type="submit"]');
+            const originalText = button.textContent;
+            
+            button.textContent = 'Request Sent! ✨';
+            button.style.backgroundColor = '#10B981';
+            
+            // Reset form after 3 seconds
+            setTimeout(() => {
+                form.reset();
+                button.textContent = originalText;
+                button.style.backgroundColor = '';
+            }, 3000);
+        }
+        
+        // Add scroll effect to navigation
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('bg-white/95');
+            } else {
+                nav.classList.remove('bg-white/95');
+            }
+        });
+        
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all cards and sections
+        document.querySelectorAll('.card-hover, section > div').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Interactive Hero Functions
+        const taglines = [
+            "Authentic skincare reviews • Wellness journeys • Educational content that inspires",
+            "From cockpit to content creation • Bringing precision to beauty • Sky-high standards ✈️",
+            "Pilot by day, beauty guru by night • Testing products at 30,000 feet • Honest reviews always 💄",
+            "Your beauty co-pilot • Navigating skincare together • Destination: Glowing skin ✨"
+        ];
+        let currentTagline = 0;
+        
+        function cycleTaglines(element) {
+            currentTagline = (currentTagline + 1) % taglines.length;
+            element.style.opacity = '0';
+            setTimeout(() => {
+                element.textContent = taglines[currentTagline];
+                element.style.opacity = '1';
+            }, 300);
+        }
+        
+        function animateCounter(element, emoji, title, subtitle) {
+            const span = element.querySelector('span:last-child');
+            const originalText = span.textContent;
+            
+            element.style.transform = 'scale(1.1)';
+            span.textContent = subtitle;
+            
+            setTimeout(() => {
+                element.style.transform = 'scale(1)';
+                setTimeout(() => {
+                    span.textContent = originalText;
+                }, 2000);
+            }, 100);
+        }
+        
+        function showAchievement(element, fullText) {
+            const originalText = element.textContent;
+            element.style.transform = 'scale(1.2)';
+            element.textContent = fullText;
+            
+            setTimeout(() => {
+                element.style.transform = 'scale(1)';
+                setTimeout(() => {
+                    element.textContent = originalText;
+                }, 3000);
+            }, 100);
+        }
+        
+        // Story Card Functions
+        let currentStoryCard = 0;
+        
+        function switchStoryCard(index) {
+            const cards = document.querySelectorAll('.story-card');
+            const navBtns = document.querySelectorAll('.story-nav-btn');
+            
+            // Hide current card
+            cards[currentStoryCard].classList.add('hidden');
+            cards[currentStoryCard].classList.remove('active');
+            navBtns[currentStoryCard].classList.remove('active', 'bg-pink-400');
+            navBtns[currentStoryCard].classList.add('bg-gray-300');
+            
+            // Show new card
+            currentStoryCard = index;
+            cards[currentStoryCard].classList.remove('hidden');
+            cards[currentStoryCard].classList.add('active');
+            navBtns[currentStoryCard].classList.add('active', 'bg-pink-400');
+            navBtns[currentStoryCard].classList.remove('bg-gray-300');
+        }
+        
+        // Auto-cycle story cards every 5 seconds
+        setInterval(() => {
+            const nextIndex = (currentStoryCard + 1) % 3;
+            switchStoryCard(nextIndex);
+        }, 5000);
+        
+        // Skill highlight function
+        function highlightSkill(element, description) {
+            const highlight = document.getElementById('skill-highlight');
+            
+            // Reset all skill cards
+            document.querySelectorAll('.skill-card').forEach(card => {
+                card.classList.remove('bg-pink-100');
+                card.classList.add('bg-white/70');
+            });
+            
+            // Highlight selected card
+            element.classList.remove('bg-white/70');
+            element.classList.add('bg-pink-100');
+            
+            // Show description
+            highlight.textContent = description;
+            highlight.style.opacity = '1';
+            
+            // Reset after 3 seconds
+            setTimeout(() => {
+                element.classList.add('bg-white/70');
+                element.classList.remove('bg-pink-100');
+                highlight.style.opacity = '0';
+                setTimeout(() => {
+                    highlight.textContent = 'Click on any skill to learn more!';
+                }, 300);
+            }, 300);
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97f71141a13ef3fd',t:'MTc1NzkyODIyOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+
